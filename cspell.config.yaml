@@ -16,6 +16,12 @@ dictionaries:
   - bash
   - softwareTerms
   - companies
+# Compiler/linker flags like -Wnull-dereference, -fsanitize=address, -Wl,--as-needed
+patterns:
+  - name: compiler-flags
+    pattern: /(?<=^|[\s"'(])-(?:W|f|m)[\w,=+-]+/gm
+ignoreRegExpList:
+  - compiler-flags
 ignorePaths:
   - .git/**
   - .cache/**

@@ -70,6 +70,11 @@ msan
 ptrace
 seccomp
 ASLR
+autotools
+санитайзер
+санитайзеры
+санитайзеров
+санитайзерами
 
 # Container device passthrough
 hotplug
