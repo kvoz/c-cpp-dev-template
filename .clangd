@@ -2,6 +2,22 @@ CompileFlags:                     # Tweak the parse settings
   Add: -ferror-limit=0            # unlimited error list
 
 ---
+# Parse .c/.h as C. Without this, headers and files missing from compile_commands.json
+# inherit flags from main.cpp and are linted as C++ (e.g. modernize-use-using on typedef).
+# C++ headers must use .hpp
+If:
+  PathMatch: .*\.h
+CompileFlags:
+  Add: [-xc-header]
+
+---
+If:
+  PathMatch: .*\.(c|h)
+CompileFlags:
+  Remove: [-std=*]
+  Add: [-std=c17]
+
+---
 # Disable clangd diagnostics in third-party dirs (adjust PathMatch to the project layout)
 If:
   PathMatch: lib/.*
