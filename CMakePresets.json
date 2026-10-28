@@ -1,0 +1,72 @@
+{
+    "version": 6,
+    "cmakeMinimumRequired": {
+        "major": 3,
+        "minor": 25,
+        "patch": 0
+    },
+    "configurePresets": [
+        {
+            "name": "base",
+            "hidden": true,
+            "generator": "Ninja",
+            "binaryDir": "${sourceDir}/build",
+            "cacheVariables": {
+                "CMAKE_EXPORT_COMPILE_COMMANDS": "ON"
+            }
+        },
+        {
+            "name": "gcc-debug",
+            "displayName": "GCC x86_64 Debug",
+            "inherits": "base",
+            "toolchainFile": "${sourceDir}/cmake/toolchains/gcc.cmake",
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Debug"
+            }
+        },
+        {
+            "name": "gcc-release",
+            "displayName": "GCC x86_64 Release",
+            "inherits": "base",
+            "toolchainFile": "${sourceDir}/cmake/toolchains/gcc.cmake",
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Release"
+            }
+        },
+        {
+            "name": "gcc-asan",
+            "displayName": "GCC x86_64 Debug + ASan/UBSan",
+            "inherits": "gcc-debug",
+            "cacheVariables": {
+                "ENABLE_SANITIZERS": "ON"
+            }
+        },
+        {
+            "name": "gcc-m32-debug",
+            "displayName": "GCC x86 (-m32) Debug",
+            "inherits": "base",
+            "toolchainFile": "${sourceDir}/cmake/toolchains/gcc-m32.cmake",
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Debug"
+            }
+        }
+    ],
+    "buildPresets": [
+        {
+            "name": "gcc-debug",
+            "configurePreset": "gcc-debug"
+        },
+        {
+            "name": "gcc-release",
+            "configurePreset": "gcc-release"
+        },
+        {
+            "name": "gcc-asan",
+            "configurePreset": "gcc-asan"
+        },
+        {
+            "name": "gcc-m32-debug",
+            "configurePreset": "gcc-m32-debug"
+        }
+    ]
+}
