@@ -1,0 +1,54 @@
+// See https://aka.ms/vscode-remote/devcontainer.json for format details.
+{
+    "name": "GCC dev env",
+    // All tools are installed in the Dockerfile so they are cached in the image layers
+    "build": {
+        "dockerfile": "Dockerfile"
+    },
+    "remoteUser": "dev",
+    // Add the IDs of any extensions you want installed in the array below.
+    "customizations": {
+        "vscode": {
+            "extensions": [
+                "ms-vscode.cmake-tools",
+                "cheshirekow.cmake-format",
+                "IBM.output-colorizer",
+                "xaver.clang-format",
+                "llvm-vs-code-extensions.vscode-clangd",
+                "vadimcn.vscode-lldb",
+                "cschlosser.doxdocgen",
+                "mhutchie.git-graph",
+                "ryanluker.vscode-coverage-gutters",
+                "usernamehw.errorlens",
+                "streetsidesoftware.code-spell-checker",
+                "streetsidesoftware.code-spell-checker-russian"
+            ],
+            "settings": {
+                "terminal.integrated.defaultProfile.linux": "bash",
+                "terminal.integrated.profiles.linux": {
+                    "bash": {
+                        "path": "bash",
+                        "icon": "terminal-bash"
+                    }
+                },
+                "extensions.autoUpdate": "off",
+                "extensions.autoCheckUpdates": false
+            }
+        }
+    },
+    "runArgs": [
+        // Allow gdb/lldb to disable ASLR and attach to processes
+        "--cap-add=SYS_PTRACE",
+        "--security-opt",
+        "seccomp=unconfined",
+        // USB/serial devices passthrough with hotplug support.
+        // Optional: remove the arguments below if the project doesn't need host devices.
+        // Pass through host /dev so hotplugged devices appear in the container
+        "-v",
+        "/dev:/dev:rslave",
+        // Container access to USB devices via cgroups
+        "--device-cgroup-rule=c 189:* rmw", // For raw USB devices (/dev/bus/usb/*, libusb)
+        "--device-cgroup-rule=c 188:* rmw", // For ttyUSB* (i.e. USB-UART CH340, CP2102)
+        "--device-cgroup-rule=c 166:* rmw" // For ttyACM* (USB CDC ACM devices)
+    ]
+}

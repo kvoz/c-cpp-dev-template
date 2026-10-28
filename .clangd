@@ -1,0 +1,9 @@
+CompileFlags:                     # Tweak the parse settings
+  Add: -ferror-limit=0            # unlimited error list
+
+---
+# Disable clangd diagnostics in third-party dirs (adjust PathMatch to the project layout)
+If:
+  PathMatch: lib/.*
+Diagnostics:
+  Suppress: "*"

@@ -1,0 +1,43 @@
+{
+    // Editor common settings
+    "files.insertFinalNewline": true,
+    "files.trimFinalNewlines": true,
+    "files.trimTrailingWhitespace": true,
+    "editor.formatOnSave": true,
+    "editor.formatOnSaveMode": "file",
+    // File extension specific settings
+    "[cpp]": {
+        "editor.defaultFormatter": "xaver.clang-format"
+    },
+    "[c]": {
+        "editor.defaultFormatter": "xaver.clang-format"
+    },
+    "[cmake]": {
+        "editor.defaultFormatter": "cheshirekow.cmake-format",
+    },
+    "cmakeFormat.exePath": "cmake-format",
+    // Clangd extention to trigger fast LSP for one-file lint and code completion
+    "clangd.enable": true,
+    "clangd.detectExtensionConflicts": false,
+    "clangd.arguments": [
+        "--compile-commands-dir=build",
+        "--clang-tidy",
+        "--background-index",
+        "--query-driver=/usr/bin/gcc*,/usr/bin/g++*,/usr/bin/cc,/usr/bin/c++",
+        "--pch-storage=memory",
+        "--header-insertion=never"
+    ],
+    "clangd.onConfigChanged": "restart",
+    "clangd.restartAfterCrash": true,
+    "clangd.enableCodeCompletion": true,
+    // VS Code Project navigation filter
+    "git.detectSubmodules": false,
+    "explorer.excludeGitIgnore": false,
+    "files.exclude": {
+        "**/.git": true,
+        "**/.svn": true,
+        "**/.hg": true,
+        "**/.DS_Store": true,
+        "**/Thumbs.db": true,
+    },
+}
